@@ -17,7 +17,7 @@ namespace BackstagePass.SongBrowser;
 public class Plugin : BasePlugin
 {
     public const string Guid = "local.backstagepass.songbrowser";
-    public const string Version = "0.1.1";
+    public const string Version = "0.1.2";
     public const string LoaderGuid = "local.backstagepass";
     public const string UserAgent = "BackstagePassSongBrowser/" + Version;
     internal static ManualLogSource L;

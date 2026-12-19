@@ -10,7 +10,7 @@ static class HubRegistration
     {
         try
         {
-            var hub = AccessTools.TypeByName("BackstagePass.ModManager.ModHub");
+            var hub = Type.GetType("BackstagePass.ModManager.ModHub, BackstagePass.ModManager", false);
             if (hub == null) return;   // mod manager not installed: the hotkey still works
             var register = hub.GetMethod("Register", new[]
             {
