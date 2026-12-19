@@ -1,0 +1,6 @@
+<Project>
+  <!-- Copy to local.props (untracked) and point GameDir at the game folder that contains BepInEx. -->
+  <PropertyGroup>
+    <GameDir>C:\Program Files (x86)\Steam\steamapps\common\YOUR_GAME_FOLDER</GameDir>
+  </PropertyGroup>
+</Project>

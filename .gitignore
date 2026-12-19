@@ -1,0 +1,18 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+*.log
+# never commit game files, interop assemblies or song data
+*.dll
+*.pdb
+*.sng
+*.mid
+*.chart
+*.ogg
+*.opus
+*.mp3
+*.wav
+*.ini
+local.props

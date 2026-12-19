@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Machine-specific paths (GameDir) live in the untracked ..\local.props; see local.props.example. -->
+  <Import Project="$(MSBuildThisFileDirectory)..\local.props" Condition="Exists('$(MSBuildThisFileDirectory)..\local.props')" />
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>BackstagePass.SongBrowser</AssemblyName>
+    <RootNamespace>BackstagePass.SongBrowser</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences;Build">
+    <Error Condition="'$(GameDir)' == ''" Text="GameDir is not set. Copy local.props.example to local.props and set the game folder (the one containing BepInEx)." />
+  </Target>
+  <ItemGroup>
+    <Reference Include="$(GameDir)\BepInEx\core\*.dll" Private="false" />
+    <Reference Include="$(GameDir)\BepInEx\interop\*.dll" Private="false" />
+  </ItemGroup>
+  <!-- No post-build copy: install bin\Release\net6.0\BackstagePass.SongBrowser.dll into BepInEx\plugins\BackstagePass.SongBrowser\ manually. -->
+</Project>

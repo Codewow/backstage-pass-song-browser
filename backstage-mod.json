@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "id": "backstagepass.songbrowser",
+  "name": "Backstage Pass Song Browser",
+  "version": "0.1.0",
+  "author": "Codewow",
+  "description": "In-game chart browser (F7): search the Chorus Encore chart database and download charts into your songs folder.",
+  "website": "https://github.com/Codewow/backstage-pass-song-browser",
+  "updates": {
+    "github": "Codewow/backstage-pass-song-browser"
+  },
+  "dependencies": {
+    "backstagepass.songloader": ">=0.4.0"
+  },
+  "incompatible": [],
+  "plugins": [
+    "plugins/BackstagePass.SongBrowser.dll"
+  ]
+}
