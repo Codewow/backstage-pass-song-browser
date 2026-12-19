@@ -101,6 +101,8 @@ internal sealed class BrowserController
         if (IsOpen) Close(); else Open();
     }
 
+    internal void OpenExternal() { if (IsOpen) return; _lastToggle = Now; Open(); }
+
     void Open()
     {
         IsOpen = true;

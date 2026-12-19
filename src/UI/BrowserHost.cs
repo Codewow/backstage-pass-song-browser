@@ -19,6 +19,9 @@ public class BrowserHost : MonoBehaviour
         try { useGUILayout = false; } catch { }
     }
 
+    /// <summary>Opens the browser (called from the Backstage menu on the main thread).</summary>
+    public static void OpenFromHub() { _controller ??= new BrowserController(); _controller.OpenExternal(); }
+
     void Update() => _controller?.Update();
 
     void OnGUI() => _controller?.OnGUI();

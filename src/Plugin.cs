@@ -11,12 +11,13 @@ using UnityEngine;
 
 namespace BackstagePass.SongBrowser;
 
+[BepInDependency("local.backstagepass.modmanager", BepInDependency.DependencyFlags.SoftDependency)]
 [BepInPlugin(Guid, "Backstage Pass Song Browser", Version)]
 [BepInDependency(LoaderGuid, BepInDependency.DependencyFlags.SoftDependency)]
 public class Plugin : BasePlugin
 {
     public const string Guid = "local.backstagepass.songbrowser";
-    public const string Version = "0.1.0";
+    public const string Version = "0.1.1";
     public const string LoaderGuid = "local.backstagepass";
     public const string UserAgent = "BackstagePassSongBrowser/" + Version;
     internal static ManualLogSource L;
@@ -52,6 +53,7 @@ public class Plugin : BasePlugin
         try { InputBlock.Apply(new Harmony(Guid)); }
         catch (Exception e) { L.LogWarning("Input blocking hooks failed: " + e.Message); }
         L.LogInfo($"Song browser ready. Press {ToggleKey.Value} in the menus. Songs folder: {SongsFolder()}");
+            HubRegistration.TryRegister(Log);
     }
 
     /// <summary>The configured songs folder: this plugin's override, else the loader's [General] SongsFolder.</summary>
