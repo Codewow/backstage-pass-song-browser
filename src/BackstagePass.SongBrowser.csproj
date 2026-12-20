@@ -8,7 +8,7 @@
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
-    <Version>0.1.0</Version>
+    <Version>0.1.2</Version>
   </PropertyGroup>
   <Target Name="CheckGameDir" BeforeTargets="ResolveAssemblyReferences;Build">
     <Error Condition="'$(GameDir)' == ''" Text="GameDir is not set. Copy local.props.example to local.props and set the game folder (the one containing BepInEx)." />
