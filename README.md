@@ -64,6 +64,27 @@ The game's menus ignore keyboard, controller and mouse input while the browser i
 | Downloads | DownloadFolderName | Downloads | Subfolder of the songs folder that downloads go into. |
 | Downloads | MaxConcurrentDownloads | 1 | 1 or 2. |
 
+## Batch download from a list (command line)
+
+`tools/BatchDownload` downloads a whole list of songs with the same client, rate limits, checks and unpacking as the
+in-game browser, without the game running. The list has one `Artist - Title` per line.
+
+```
+dotnet run -c Release --project tools/BatchDownload -- songs.txt --out "<folder>\Downloads" --library "<your songs folder>"
+```
+
+- Songs already in a `--library` folder (or in `--out`) are skipped.
+- A song is downloaded only when a chart's artist and title both match. Covers and near-misses are left out and listed
+  as `nomatch` with the closest results.
+- When several charts match, it picks the one with the most parts, then the newest.
+- One search at a time, one download at a time, with a pause between songs.
+- Every result goes to `batch-state.tsv` next to the `--out` folder. Stop with Ctrl+C or by creating a `STOP` file
+  there, and run the same command again to carry on where it left off.
+- It stops if the drive has less than 25 GB free (`--min-free-gb`).
+
+To play the songs, add the `--out` folder to the loader's `ExtraSongFolders` setting (or download into your songs
+folder).
+
 ## Build
 
 Copy `local.props.example` to `local.props`, set `GameDir` to the game folder (with BepInEx installed and the game
