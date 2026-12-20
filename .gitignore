@@ -16,3 +16,4 @@ obj/
 *.wav
 *.ini
 local.props
+dist/
